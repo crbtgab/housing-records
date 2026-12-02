@@ -124,6 +124,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);box-shadow:var(--sh)}
 
 .brand{position:fixed;top:var(--s5);left:var(--s5);z-index:var(--z-chrome);width:min(46vw,376px);padding:var(--s5)}
+.brand .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3)}
+.brand .mast time{display:none;font-size:11px;line-height:1;letter-spacing:.04em;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-bottom:3px;white-space:nowrap}
 .brand h1{font-family:"Big Shoulders Display",Inter,system-ui,sans-serif;font-size:33px;line-height:1;letter-spacing:.01em;font-weight:800;text-transform:uppercase}
 .brand p{margin-top:var(--s2);font-size:12px;line-height:1.55;color:var(--ink-2)}
 .brand hr{border:0;border-top:1px solid var(--rule-soft);margin:var(--s5) calc(-1 * var(--s5)) var(--s4)}   /* runs edge to edge of the panel */
@@ -348,17 +350,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-radius:var(--r-lg);box-shadow:0 22px 60px rgba(0,0,0,.58);display:flex;flex-direction:column;overflow:hidden}
 .card .hd{padding:var(--s5) var(--s5) var(--s5);display:flex;gap:var(--s3);justify-content:space-between;align-items:flex-start}
 .card .hd h2{font-size:20px;line-height:1.25;letter-spacing:-.024em;font-weight:600}
-.card .hd .sub{margin-top:var(--s2);font-size:12px;line-height:1.55;color:var(--ink-2)}
-.card .hd .hsc{margin-top:var(--s3);display:flex;align-items:center;gap:var(--s3)}
-.card .hd .hsc small{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--rule);border-radius:4px;font-size:11px;line-height:1.45;color:var(--ink-2)}
-.card .hd .who{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink-3);
+.card .hd .sub,.card .bd>.sub{margin-top:var(--s2);font-size:12px;line-height:1.55;color:var(--ink-2)}
+.card .hsc{margin-top:var(--s3);display:flex;align-items:center;gap:var(--s3)}
+.card .hsc small{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--rule);border-radius:4px;font-size:11px;line-height:1.45;color:var(--ink-2)}
+.card .hd .who,.card .bd>.sub .who{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink-3);
   margin-right:6px;vertical-align:1px}
-.card.k-la .hd .who{border-radius:2px}
+.card.k-la .hd .who,.card.k-la .bd>.sub .who{border-radius:2px}
 .card.k-area .hd .who{background:var(--area)}
-.card .hd i.who.w-good,.llist i.who.w-good{background:var(--sev-good)}
-.card .hd i.who.w-poor,.llist i.who.w-poor{background:var(--sev-poor)}
-.card .hd i.who.w-bad,.llist i.who.w-bad{background:var(--sev-bad)}
-.card .hd i.who.w-none,.llist i.who.w-none{background:#5c5b58}
+.card .hd i.who.w-good,.card .bd>.sub i.who.w-good,.llist i.who.w-good{background:var(--sev-good)}
+.card .hd i.who.w-poor,.card .bd>.sub i.who.w-poor,.llist i.who.w-poor{background:var(--sev-poor)}
+.card .hd i.who.w-bad,.card .bd>.sub i.who.w-bad,.llist i.who.w-bad{background:var(--sev-bad)}
+.card .hd i.who.w-none,.card .bd>.sub i.who.w-none,.llist i.who.w-none{background:#5c5b58}
 .card .bd{overflow-y:auto;overscroll-behavior:contain}
 /* Moving between the England card, a borough and a landlord replaces the card's contents in
    place. Without this the swap is instant and reads as a flicker; a short fade makes it one
@@ -665,6 +667,7 @@ details[open]>summary>.ic{color:var(--ink)}@media (hover:hover) and (pointer:fin
 @media (max-width:820px){
   .brand{top:var(--s3);left:var(--s3);right:var(--s3);width:auto;padding:var(--s4);z-index:calc(var(--z-card) + 1)}   /* search results sit over the sheet */
   .brand p{display:none}
+  .brand .mast time{display:block}   /* the masthead date is a phone-only touch */
   .search input{font-size:16px;padding-top:13px;padding-bottom:13px}     /* under 16px iOS zooms the page in on focus; taller to tap */
   /* same gutter as the brand panel, and never taller than the room below it.
      The sheet collapses by sliding, not by resizing: animating its height would
@@ -677,6 +680,15 @@ details[open]>summary>.ic{color:var(--ink)}@media (hover:hover) and (pointer:fin
   .card.collapsed{transform:translateY(var(--hide,0px))}
   .card .hd{padding:var(--s4) var(--s4) var(--s3);gap:var(--s2);cursor:pointer}
   .acts{padding-left:var(--s4);padding-right:var(--s4)}
+  /* On a landlord card only the name stays pinned; the line under it and the logo row
+     scroll away with the rest, so the scrolling part keeps most of the sheet. */
+  .card .bd>.sub{margin-top:0;padding:0 var(--s4) var(--s4)}
+  /* once that body is scrolled, a hairline under the name so text doesn't slide under it raw */
+  .card .hd{border-bottom:1px solid transparent;transition:border-color .15s}
+  .card.scrolled .hd{border-bottom-color:var(--rule-soft)}
+  /* a collapsed card shows its header only (the England card keeps its first figure) */
+  .card .bd{transition:opacity .2s}
+  .card.collapsed:not(.k-home) .bd{opacity:0!important}   /* beats the card-in animation's fill */
   /* A tap target should look like one. On a phone both header controls sit in the same
      circle at all times, rather than borrowing a background from a hover state — a finger
      leaves that state stuck on whichever button was last tapped, so one got a circle and
@@ -722,7 +734,7 @@ details[open]>summary>.ic{color:var(--ink)}@media (hover:hover) and (pointer:fin
   .ibtn:hover{background:var(--surface-2);color:var(--ink)} .corner .foot a:hover{color:var(--ink)}}
 
 /* landlord logo tile, left of the score; the score and its placement stack to its right */
-.card .hd .hsc.lgrow{align-items:center;gap:12px}
+.card .hsc.lgrow{align-items:center;gap:12px}
 .hsc .stk{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
 .hsc .scr{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2)}
 .hsc a.web{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--rule);border-radius:4px;font-size:11px;line-height:1.45;color:var(--ink-2);text-decoration:none}
@@ -752,7 +764,7 @@ details[open]>summary>.ic{color:var(--ink)}@media (hover:hover) and (pointer:fin
 <div class="grain"></div>
 
 <header class="brand panel">
-  <h1>The Housing Records</h1>
+  <div class="mast"><h1>The Housing Records</h1><time id="today"></time></div>
   <p>Records of how social landlords perform. Select a landlord or borough, search the data, or ask a question.</p>
   <div class="search">
     <label class="sr" for="q">Search a landlord or borough</label>
@@ -1108,6 +1120,7 @@ function measure(){
   const bl=wide&&brand?brand.getBoundingClientRect().right+24:10;
   const cr=wide&&card?innerWidth-card.getBoundingClientRect().left+24:10;
   let ch=90;
+  if(card&&!card.hidden&&typeof placeSub==='function') placeSub();
   if(!wide&&card&&!card.hidden){ const st=document.documentElement.style;
     // cap the card at the free space under the brand panel so the two never overlap
     const bb=brand?brand.getBoundingClientRect().bottom:120;
@@ -1348,6 +1361,17 @@ function toggleSheet(){ if(innerWidth>820)return;
   card.addEventListener('transitionend',function h(ev){ if(ev.target!==card||ev.propertyName!=='transform')return;
     card.removeEventListener('transitionend',h); measure(); }); }
 hd.addEventListener('click',()=>{ if(innerWidth<=820) toggleSheet(); });
+bd.addEventListener('scroll',()=>card.classList.toggle('scrolled',bd.scrollTop>2),{passive:true});
+// On a phone a landlord card pins only its name: the line under it, with the logo, score and
+// website, moves to the top of the scrolling body. On a wider screen it sits in the header.
+// The masthead date: today, on the reader's own clock, as dd.mm.
+(()=>{ const t=document.getElementById('today'); if(!t)return; const d=new Date(), p=n=>String(n).padStart(2,'0');
+  t.textContent=p(d.getDate())+'.'+p(d.getMonth()+1); t.dateTime=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); })();
+function placeSub(){
+  const want=innerWidth<=820&&(card.classList.contains('k-ll')||card.classList.contains('k-la'));
+  const inHd=hd.querySelector(':scope>div>.sub'), inBd=bd.querySelector(':scope>.sub');
+  if(want&&inHd) bd.prepend(inHd);
+  else if(!want&&inBd&&hd.firstElementChild) hd.firstElementChild.appendChild(inBd); }
 function open(title,sub,body,home,kind){
   card.classList.remove('k-ll','k-la','k-area','k-q'); card.classList.add('k-'+(kind?kind[0]:'area'));
   card.classList.toggle('k-home',!!home);   // the standing England card, which peeks rather than shuts
@@ -1356,7 +1380,7 @@ function open(title,sub,body,home,kind){
   hd.innerHTML=`<div>${back}<h2 title="${title}">${title}</h2>${sub?`<div class="sub">${kind&&kind[0]!=='q'?`<i class="who w-${kind[2]||'none'}"></i>`:''}${sub}</div>`:''}</div>`
     +`<div class="hdb"><button class="chev" id="cchev" aria-label="Collapse or expand"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 6.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
     +`${home?'':'<button class="x" id="cx" aria-label="Back to England">✕</button>'}</div>`;
-  bd.innerHTML=body; card.hidden=false; bd.scrollTop=0;
+  bd.innerHTML=body; card.hidden=false; placeSub(); bd.scrollTop=0; card.classList.remove('scrolled');
   // restart the animation: the elements persist across cards, so the class has to come off,
   // the layout be flushed, and the class go back on
   for(const el of [hd,bd]){ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
